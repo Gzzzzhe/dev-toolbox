@@ -28,6 +28,52 @@ scripts\install.bat asr -Target D:\UserApp\toolkit\asr-toolkit
 
 不加 `-Target` 时，默认安装到 `%USERPROFILE%\Tools\<defaultDir>`。
 
+## 给其他人使用
+
+### 获取
+
+三种方式任选：
+
+1. clone 仓库（推荐）
+
+```bat
+git clone https://github.com/Gzzzzhe/dev-toolbox.git
+cd dev-toolbox
+```
+
+2. 不装 Git：下载 <https://github.com/Gzzzzhe/dev-toolbox/archive/refs/heads/main.zip> 并解压
+
+3. 已有组件文件：把哈希一致的文件放进 `vendor\downloads\`（文件名取 `tool.json` 的 `fileName`），安装器会直接命中缓存
+
+### 安装
+
+```bat
+scripts\install.bat asr
+```
+
+默认装到 `%USERPROFILE%\Tools\asr-toolkit`。指定目录用 `-Target`，装完自检用 `-SmokeTest`：
+
+```bat
+scripts\install.bat asr -Target D:\Apps\asr-toolkit -SmokeTest
+```
+
+下载总量约 550 MB（模型占 487 MB），中断后重跑会续传。
+
+### 使用
+
+```bat
+D:\Apps\asr-toolkit\scripts\transcribe.bat "D:\video\audio.m4a" zh
+D:\Apps\asr-toolkit\scripts\url2text.bat "https://www.bilibili.com/video/BVxxx/" zh
+```
+
+输出与输入同目录的 `.txt` 与 `.srt`。参数、语言码与提示词用法见 [tools/asr/README.md](tools/asr/README.md)。
+
+### 常见问题
+
+- 提示 `running scripts is disabled`：直接运行 `install.bat`，它内部已用 `-ExecutionPolicy Bypass` 绕过，不要手动执行 `.ps1`
+- `whisper-cli.exe` 报 0xc000007b 或缺 DLL：安装 MSVC 2015–2022 Redistributable (x64)
+- 下载卡住：安装器会自动切换下一个源，换网络重跑会断点续传
+
 ## 为什么仓库里没有二进制
 
 - GitHub 单文件限制 100 MB，ASR 模型 487 MB，无法直接提交；
