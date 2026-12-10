@@ -1,0 +1,80 @@
+# Dev Toolbox
+
+个人本地工具仓库。每个工具一个目录：**脚本与清单入库，二进制和模型由安装器按 URL + SHA256 拉取**，避免仓库膨胀。
+
+## 工具列表
+
+| 工具 | 说明 | 安装命令 |
+| --- | --- | --- |
+| [asr](tools/asr/README.md) | 离线语音转文字（whisper.cpp + ffmpeg + yt-dlp） | `scripts\install.bat asr` |
+
+## 快速开始
+
+要求：Windows 10/11、PowerShell 5.1+、`curl.exe`（系统自带）。
+
+```bat
+git clone https://github.com/Gzzzzhe/dev-toolbox.git
+cd dev-toolbox
+scripts\install.bat asr -Target D:\UserApp\toolkit\asr-toolkit
+```
+
+安装器会：
+
+1. 读取 `tools/<name>/tool.json`；
+2. 从多个镜像依次尝试下载组件到 `vendor\downloads`；
+3. 校验 SHA256，不匹配则拒绝安装；
+4. 解压并复制到目标目录；
+5. 复制该工具的脚本，必要时执行冒烟测试。
+
+不加 `-Target` 时，默认安装到 `%USERPROFILE%\Tools\<defaultDir>`。
+
+## 为什么仓库里没有二进制
+
+- GitHub 单文件限制 100 MB，ASR 模型 487 MB，无法直接提交；
+- 二进制体积大、更新频繁，提交后仓库会迅速膨胀；
+- 安装器固定 URL + SHA256，结果可复现，且支持断点续传。
+
+## 目录结构
+
+```text
+dev-toolbox\
+├─ README.md
+├─ .gitignore
+├─ scripts\
+│  ├─ install.bat          # 通用入口（绕过执行策略限制）
+│  └─ install.ps1          # 通用安装器
+├─ tools\
+│  └─ asr\
+│     ├─ tool.json         # 组件清单：URL、SHA256、安装映射
+│     ├─ README.md
+│     └─ scripts\
+│        ├─ transcribe.bat
+│        └─ url2text.bat
+├─ docs\
+│  └─ adding-a-tool.md     # 新增工具规范
+└─ vendor\                 # 下载缓存（已忽略）
+```
+
+## 新增工具
+
+见 [docs/adding-a-tool.md](docs/adding-a-tool.md)。
+
+最小步骤：
+
+1. 新建 `tools/<name>/tool.json`；
+2. 把工具脚本放进 `tools/<name>/scripts/`；
+3. 运行 `scripts\install.bat <name> -Target <目录> -SmokeTest` 验证；
+4. 在根 README 的工具表里登记。
+
+## 约定
+
+- 每个工具必须有 `tool.json`，字段说明见 `docs/adding-a-tool.md`；
+- 所有下载组件必须提供 `sha256`；
+- 安装目标由 `-Target` 指定，脚本内部用相对路径定位自身，不依赖固定盘符；
+- 下载缓存、日志、安装产物均在 `.gitignore` 中排除。
+
+## 安全
+
+- 组件哈希以仓库中记录为准，镜像只是加速入口；
+- 校验失败会删除缓存并尝试下一个源；
+- 不使用系统级安装，不写注册表，删除目录即卸载。

@@ -1,0 +1,64 @@
+{
+  "name": "asr",
+  "displayName": "Offline ASR Toolkit",
+  "version": "1.0.0",
+  "defaultDir": "asr-toolkit",
+  "components": [
+    {
+      "name": "whisper.cpp",
+      "kind": "zip",
+      "version": "1.9.2",
+      "fileName": "whisper-bin-x64-1.9.2.zip",
+      "sha256": "49DCC16DE826F20BD53D44F947A1AE49DFA81F86CAD67A64D80820CB192D674A",
+      "urls": [
+        "https://gh-proxy.com/https://github.com/ggml-org/whisper.cpp/releases/download/v1.9.2/whisper-bin-x64.zip",
+        "https://github.com/ggml-org/whisper.cpp/releases/download/v1.9.2/whisper-bin-x64.zip"
+      ],
+      "extractDir": "Release",
+      "include": ["whisper-cli.exe", "whisper.dll", "ggml*.dll"],
+      "dest": "bin"
+    },
+    {
+      "name": "whisper-small-model",
+      "kind": "file",
+      "version": "small",
+      "fileName": "ggml-small.bin",
+      "sha256": "1BE3A9B2063867B937E64E2EC7483364A79917E157FA98C5D94B5C1FFFEA987B",
+      "urls": [
+        "https://hf-mirror.com/ggerganov/whisper.cpp/resolve/main/ggml-small.bin",
+        "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin"
+      ],
+      "dest": "models/ggml-small.bin"
+    },
+    {
+      "name": "ffmpeg",
+      "kind": "zip-single",
+      "version": "9.0.2",
+      "fileName": "imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+      "sha256": "C5D528E1DAA9C17C71D7A600C31E1A0983CA739A20DD014159B2B7431B0B1EA7",
+      "urls": [
+        "https://pypi.tuna.tsinghua.edu.cn/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl",
+        "https://files.pythonhosted.org/packages/d9/07/73b19acba7237928a8199c5526d9370b842bf51db457c4cbe835d7d2b9cd/imageio_ffmpeg-0.8.2-py3-none-win_amd64.whl"
+      ],
+      "match": "ffmpeg-win-x86_64-*.exe",
+      "dest": "bin/ffmpeg.exe"
+    },
+    {
+      "name": "yt-dlp",
+      "kind": "file",
+      "version": "2026.12.06",
+      "fileName": "yt-dlp-2026.12.06.exe",
+      "sha256": "AC8ABEF21E2C2A6A341CFF7969B05497AAD40390B22BEB5AB1BD1CDCF8792DF5",
+      "urls": [
+        "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe",
+        "https://gh-proxy.com/https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06/yt-dlp.exe"
+      ],
+      "dest": "bin/yt-dlp.exe"
+    }
+  ],
+  "scripts": ["transcribe.bat", "url2text.bat"],
+  "smokeTest": {
+    "exe": "bin\\whisper-cli.exe",
+    "args": "--help"
+  }
+}

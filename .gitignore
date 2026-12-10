@@ -1,0 +1,12 @@
+vendor/
+downloads/
+logs/
+archives/*
+!archives/.gitkeep
+*.exe
+*.dll
+*.bin
+*.whl
+*.zip
+Thumbs.db
+desktop.ini
