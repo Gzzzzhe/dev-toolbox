@@ -36,6 +36,17 @@ asr-toolkit\
 └─ logs\          # 预留
 ```
 
+## 组件来源与兜底
+
+| 优先级 | 来源 | 说明 |
+| --- | --- | --- |
+| 1 | 本仓库 Release `assets-v1` | 自托管副本，与上游逐字节一致 |
+| 2 | 上游官方 | whisper.cpp / Hugging Face / PyPI / yt-dlp |
+| 3 | 镜像 | gh-proxy、hf-mirror、清华 PyPI |
+
+- 模型 URL 固定到 Hugging Face commit `5359861c`，不随上游 `main` 更新而失效；
+- 所有链接都失效时，将哈希一致的文件放入 `vendor\downloads\`（文件名取 `tool.json` 的 `fileName`），安装器会直接使用缓存。详见仓库根 README。
+
 ## 使用
 
 ### 转写本地文件

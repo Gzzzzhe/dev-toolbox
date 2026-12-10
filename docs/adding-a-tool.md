@@ -116,8 +116,9 @@ Get-FileHash .\file.zip -Algorithm SHA256
 
 ## 镜像策略
 
-- `urls` 第一项建议放国内可达的镜像；
-- 第二项放官方地址；
+- `urls` 第一项放本仓库 Release 的自托管副本（tag `assets-v1`），保证上游消失后仍可安装；
+- 第二项放上游官方地址，第三项放镜像（gh-proxy / hf-mirror / 清华 PyPI）；
+- `huggingface.co` 这类带分支的地址必须改用固定 commit，例如 `resolve/<commit-sha>/file`，否则上游更新会让哈希校验失败；
 - 安装器会逐个尝试，任一成功且哈希匹配即停止；
 - 哈希以本仓库记录为准，不信任镜像返回的校验信息。
 

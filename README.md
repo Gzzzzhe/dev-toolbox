@@ -34,6 +34,24 @@ scripts\install.bat asr -Target D:\UserApp\toolkit\asr-toolkit
 - 二进制体积大、更新频繁，提交后仓库会迅速膨胀；
 - 安装器固定 URL + SHA256，结果可复现，且支持断点续传。
 
+## 组件源与失效兜底
+
+组件不入库，只能依赖外部链接，因此按可靠性分层：
+
+1. **本仓库 Release `assets-v1`** —— 自托管副本，第一优先，与上游逐字节一致
+2. 上游官方地址 —— GitHub Release / PyPI / Hugging Face
+3. 镜像 —— gh-proxy、hf-mirror、清华 PyPI
+
+模型地址已固定到 Hugging Face 的 commit `5359861c`，不再跟随 `main` 变动；上游更新也不会造成哈希校验失败。
+
+若全部链接失效，只要拿到哈希一致的文件，放进 `vendor\downloads\<fileName>` 即可命中缓存、正常安装：
+
+```bat
+certutil -hashfile ggml-small.bin SHA256
+```
+
+`fileName` 与 SHA256 见各工具的 `tool.json`。
+
 ## 目录结构
 
 ```text
